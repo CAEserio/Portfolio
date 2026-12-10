@@ -9,21 +9,29 @@
 <meta name="description" content="Angelo Eserio is a Computing Science student at Thompson Rivers University and a software developer co-op at Dawson Group, working across full-stack development, DevOps, and AI. Based in Kamloops, BC.">
 <meta name="author" content="Angelo Eserio">
 <meta name="keywords" content="Angelo Eserio, software developer, full-stack, DevOps, AI, computing science, TRU, Kamloops, BC, React, Node.js, PostgreSQL, AWS Bedrock, OpenShift, portfolio">
-<link rel="canonical" href="https://angeloeserio.com">
+<link rel="canonical" href="https://www.angeloeserio.com/">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <!-- ── OPEN GRAPH (LinkedIn, Facebook, Discord) ── -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://angeloeserio.com">
+<meta property="og:url" content="https://www.angeloeserio.com/">
 <meta property="og:title" content="Angelo Eserio | Software Developer">
 <meta property="og:description" content="CS student at TRU. Software developer co-op at Dawson Group. Building things at the intersection of AI and software engineering.">
-<meta property="og:image" content="https://angeloeserio.com/og-image.png">
+<meta property="og:image" content="https://www.angeloeserio.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angelo Eserio, software developer working across DevOps and AI">
 <meta property="og:locale" content="en_CA">
 
 <!-- ── TWITTER CARD ── -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Angelo Eserio | Software Developer">
 <meta name="twitter:description" content="CS student at TRU. Software developer co-op at Dawson Group. Building things at the intersection of AI and software engineering.">
-<meta name="twitter:image" content="https://angeloeserio.com/og-image.png">
+<meta name="twitter:image" content="https://www.angeloeserio.com/og-image.png">
+<meta name="twitter:image:alt" content="Angelo Eserio, software developer working across DevOps and AI">
 
 <!-- ── STRUCTURED DATA (JSON-LD) ── -->
 <script type="application/ld+json">
@@ -31,7 +39,7 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Angelo Eserio",
-  "url": "https://angeloeserio.com",
+  "url": "https://www.angeloeserio.com/",
   "jobTitle": "Software Developer",
   "description": "Computing Science student at Thompson Rivers University and software developer co-op at Dawson Group, specializing in full-stack development, DevOps, and AI engineering.",
   "worksFor": { "@type": "Organization", "name": "Dawson Group" },
@@ -61,7 +69,7 @@
   --ink:      #0c0c0c;
   --red:      #e03030;
   --red-dim:  rgba(224,48,48,0.07);
-  --muted:    #555;
+  --muted:    #8a8a8a;
   --border:   #1e1e1e;
   --white:    #f0ede8;
 }
@@ -78,6 +86,24 @@ body {
 
 a { color: inherit; text-decoration: none; }
 
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.skip-link {
+  position: absolute; left: 1rem; top: -100px; z-index: 2000;
+  background: var(--white); color: var(--ink);
+  font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.08em;
+  padding: 0.6rem 1rem;
+}
+.skip-link:focus { top: 1rem; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+h1.hero-name-block { font-size: inherit; font-weight: 400; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track, #grain { animation: none; }
+}
+
 
 /* ── NAV ── */
 nav {
@@ -92,10 +118,13 @@ nav {
   backdrop-filter: blur(20px);
   border-bottom: 1px solid transparent;
   transform: translateY(-100%);
-  transition: transform 0.5s cubic-bezier(0.16,1,0.3,1), border-color 0.3s;
+  visibility: hidden;
+  transition: transform 0.5s cubic-bezier(0.16,1,0.3,1), border-color 0.3s, visibility 0s linear 0.5s;
 }
 nav.visible {
   transform: translateY(0);
+  visibility: visible;
+  transition-delay: 0s;
   border-bottom-color: var(--border);
 }
 .nav-name {
@@ -296,6 +325,7 @@ nav.visible {
   text-decoration: none;
   transition: background 0.15s;
   display: inline-block;
+  white-space: nowrap;
 }
 .hero-cta-btn:hover { background: var(--red); color: var(--white); }
 
@@ -515,7 +545,7 @@ nav.visible {
 .about-right { padding-top: 0.5rem; }
 .about-p {
   font-size: 0.92rem;
-  color: #666;
+  color: #a3a3a3;
   line-height: 1.8;
   margin-bottom: 1.1rem;
 }
@@ -607,10 +637,10 @@ main { position: relative; z-index: 1; }
 .exp-date-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.5rem; }
 .exp-company-name { font-size: 0.95rem; font-weight: 600; color: var(--red); margin-bottom: 0.2rem; }
 .exp-loc { font-family: 'DM Mono', monospace; font-size: 0.58rem; color: var(--muted); letter-spacing: 0.08em; }
-.exp-role-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.75rem; letter-spacing: 0.04em; color: var(--white); line-height: 1; margin-bottom: 1.25rem; }
+.exp-role-title { font-weight: 400; font-family: 'Bebas Neue', sans-serif; font-size: 1.75rem; letter-spacing: 0.04em; color: var(--white); line-height: 1; margin-bottom: 1.25rem; }
 .exp-points { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
-.exp-points li { font-size: 0.88rem; color: #555; line-height: 1.65; padding-left: 1rem; position: relative; }
-.exp-points li::before { content: '—'; position: absolute; left: 0; color: #2a2a2a; }
+.exp-points li { font-size: 0.88rem; color: #a3a3a3; line-height: 1.65; padding-left: 1rem; position: relative; }
+.exp-points li::before { content: '-'; position: absolute; left: 0; color: var(--red); opacity: 0.6; }
 .exp-points li strong { color: var(--white); font-weight: 600; }
 .exp-tags-row { margin-top: 1.25rem; display: flex; gap: 0.4rem; flex-wrap: wrap; }
 .etag { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em; padding: 0.2rem 0.55rem; border: 1px solid var(--border); color: var(--muted); border-radius: 2px; }
@@ -619,7 +649,7 @@ main { position: relative; z-index: 1; }
 #projects .bento {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  grid-auto-rows: minmax(160px, auto);
+  grid-auto-rows: minmax(110px, auto);
   gap: 12px;
 }
 .bento-card {
@@ -644,6 +674,7 @@ main { position: relative; z-index: 1; }
   background: linear-gradient(135deg, var(--red-dim) 0%, transparent 70%);
   opacity: 0;
   transition: opacity 0.3s;
+  pointer-events: none;
 }
 .bento-card:hover { border-color: rgba(224,48,48,0.25); background: #141414; }
 .bento-card:hover::before { opacity: 1; }
@@ -680,14 +711,15 @@ main { position: relative; z-index: 1; }
   font-family: 'DM Mono', monospace;
   font-size: 0.55rem;
   letter-spacing: 0.08em;
-  color: #333;
+  color: #8a8a8a;
   padding: 0.15rem 0.45rem;
-  border: 1px solid #222;
+  border: 1px solid #2e2e2e;
   border-radius: 2px;
   transition: color 0.2s, border-color 0.2s;
 }
-.bento-card:hover .bento-stack span { color: rgba(224,48,48,0.5); border-color: rgba(224,48,48,0.15); }
+.bento-card:hover .bento-stack span { color: #e86a6a; border-color: rgba(224,48,48,0.3); }
 .bento-title {
+  font-weight: 400;
   font-family: 'Bebas Neue', sans-serif;
   letter-spacing: 0.03em;
   line-height: 1;
@@ -705,9 +737,9 @@ main { position: relative; z-index: 1; }
 .b-7 .bento-title { font-size: 1.2rem; }
 .b-8 .bento-title { font-size: 1.3rem; }
 .b-8 .bento-desc { max-width: 90ch; }
-.bento-desc { font-size: 0.82rem; color: #444; line-height: 1.55; position: relative; z-index: 1; transition: color 0.2s; }
-.bento-card:hover .bento-desc { color: #666; }
-.b-1 .bento-desc { font-size: 0.85rem; color: #4a4a4a; }
+.bento-desc { font-size: 0.82rem; color: #9a9a9a; line-height: 1.55; position: relative; z-index: 1; transition: color 0.2s; }
+.bento-card:hover .bento-desc { color: #b8b8b8; }
+.b-1 .bento-desc { font-size: 0.85rem; }
 .b-1::after {
   content: '';
   position: absolute;
@@ -716,15 +748,16 @@ main { position: relative; z-index: 1; }
   background: conic-gradient(from 180deg at 100% 0%, var(--red) 0deg, transparent 90deg);
   opacity: 0.06;
   transition: opacity 0.3s;
+  pointer-events: none;
 }
 .b-1:hover::after { opacity: 0.15; }
 
 /* ── CONTACT ── */
 #contact { padding: 5rem 2.5rem 4rem; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: end; }
-.contact-big { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 9vw, 8rem); line-height: 0.88; letter-spacing: 0.01em; }
+.contact-big { font-weight: 400; font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 9vw, 8rem); line-height: 0.88; letter-spacing: 0.01em; }
 .contact-big .red { color: var(--red); }
-.contact-sub { font-size: 0.9rem; color: #555; line-height: 1.75; margin-bottom: 2rem; font-style: italic; }
+.contact-sub { font-size: 0.9rem; color: #a3a3a3; line-height: 1.75; margin-bottom: 2rem; font-style: italic; }
 .contact-links-stack { display: flex; flex-direction: column; border: 1px solid var(--border); }
 .cl-row {
   display: flex;
@@ -744,6 +777,8 @@ main { position: relative; z-index: 1; }
 .contact-foot { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
 .foot-copy { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--muted); letter-spacing: 0.08em; }
 .foot-copy span { color: var(--red); }
+button.foot-copy { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+button.foot-copy:hover { color: var(--white); }
 
 /* ── DEMO BUTTON ── */
 .bento-demo-btn {
@@ -758,6 +793,9 @@ main { position: relative; z-index: 1; }
   cursor: pointer;
   transition: opacity 0.15s;
   display: inline-block;
+  align-self: flex-start;
+  position: relative;
+  z-index: 1;
 }
 .bento-demo-btn:hover { opacity: 0.8; }
 
@@ -808,7 +846,7 @@ main { position: relative; z-index: 1; }
 .melody-modal-x {
   font-family: 'DM Mono', monospace;
   font-size: 0.7rem;
-  color: #555;
+  color: #8a8a8a;
   background: none;
   border: 1px solid #222;
   padding: 0.3rem 0.7rem;
@@ -848,15 +886,17 @@ main { position: relative; z-index: 1; }
   .contact-foot { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
   .hero-lower { flex-direction: column; align-items: flex-start; }
   .hero-right { align-items: flex-start; }
+  .hero-year-mark { display: none; }
 }
 </style>
 </head>
 <body>
+<a href="#main" class="skip-link">Skip to content</a>
 
 <!-- CUSTOM CURSOR -->
 
-<nav>
-  <div class="nav-name">angelo eserio</div>
+<nav aria-label="Main">
+  <a href="#hero" class="nav-name">angelo eserio</a>
   <div class="nav-right">
     <a href="#about">about</a>
     <a href="#skills">skills</a>
@@ -867,37 +907,37 @@ main { position: relative; z-index: 1; }
 </nav>
 
 <!-- ── HERO ── -->
-<div id="grain"></div>
+<div id="grain" aria-hidden="true"></div>
 
 <section id="hero">
-  <canvas id="canvas-grid"></canvas>
+  <canvas id="canvas-grid" aria-hidden="true"></canvas>
 
   <div class="h-rule h-rule-1"></div>
   <div class="h-rule h-rule-2"></div>
   <div class="v-rule v-rule-1"></div>
-  <div class="hero-year-mark">2026 &middot; PORTFOLIO</div>
+  <div class="hero-year-mark" aria-hidden="true">2026 &middot; PORTFOLIO</div>
 
   <div class="hero-top-row">
     <div class="hero-top-left">Software Developer &nbsp;&middot;&nbsp; DevOps &nbsp;&middot;&nbsp; AI</div>
     <div class="hero-top-right">
-      <a href="https://github.com/CAEserio" target="_blank">GitHub</a>
-      <a href="https://linkedin.com/in/caeserio" target="_blank">LinkedIn</a>
+      <a href="https://github.com/CAEserio" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://linkedin.com/in/caeserio" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="mailto:Eserioa22@mytru.ca">Email</a>
     </div>
   </div>
 
-  <div class="hero-name-block">
-    <span class="hero-name-line hero-name-angelo"><span>ANGELO</span></span>
-    <div class="hero-name-slash"></div>
-    <span class="hero-name-line hero-name-eserio" id="eserio-line">
+  <h1 class="hero-name-block" aria-label="Angelo Eserio">
+    <span class="hero-name-line hero-name-angelo" aria-hidden="true"><span>ANGELO</span></span>
+    <span class="hero-name-slash" aria-hidden="true"></span>
+    <span class="hero-name-line hero-name-eserio" id="eserio-line" aria-hidden="true">
       <span id="eserio-text">ESERIO</span>
     </span>
-  </div>
+  </h1>
 
   <div class="hero-bottom-row">
     <p class="hero-bottom-left">CS + AI + DevOps. Building things that actually work, <em>usually at odd hours.</em></p>
     <div class="hero-bottom-right">
-      <a href="https://github.com/CAEserio" class="hero-cta-btn" target="_blank">VIEW WORK &#8599;</a>
+      <a href="#projects" class="hero-cta-btn">VIEW WORK &#8595;</a>
       <a href="#about" class="hero-cta-sub">or scroll to explore</a>
     </div>
   </div>
@@ -925,28 +965,28 @@ main { position: relative; z-index: 1; }
     <span class="marquee-item">Unity / C# <span class="marquee-dot"></span></span>
     <span class="marquee-item">Prompt Engineering <span class="marquee-dot"></span></span>
     <span class="marquee-item">Agile / Scrum <span class="marquee-dot"></span></span>
-    <span class="marquee-item">Python <span class="marquee-dot"></span></span>
-    <span class="marquee-item">AWS Bedrock <span class="marquee-dot"></span></span>
-    <span class="marquee-item">Red Hat OpenShift <span class="marquee-dot"></span></span>
-    <span class="marquee-item">Docker <span class="marquee-dot"></span></span>
-    <span class="marquee-item">Kubernetes <span class="marquee-dot"></span></span>
-    <span class="marquee-item">Node.js <span class="marquee-dot"></span></span>
-    <span class="marquee-item">React <span class="marquee-dot"></span></span>
-    <span class="marquee-item">PostgreSQL <span class="marquee-dot"></span></span>
-    <span class="marquee-item">Supabase <span class="marquee-dot"></span></span>
-    <span class="marquee-item">Deep Q-Learning <span class="marquee-dot"></span></span>
-    <span class="marquee-item">Jenkins CI/CD <span class="marquee-dot"></span></span>
-    <span class="marquee-item">OpenRouter <span class="marquee-dot"></span></span>
-    <span class="marquee-item">TypeScript <span class="marquee-dot"></span></span>
-    <span class="marquee-item">React Native <span class="marquee-dot"></span></span>
-    <span class="marquee-item">n8n Agents <span class="marquee-dot"></span></span>
-    <span class="marquee-item">Unity / C# <span class="marquee-dot"></span></span>
-    <span class="marquee-item">Prompt Engineering <span class="marquee-dot"></span></span>
-    <span class="marquee-item">Agile / Scrum <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">Python <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">AWS Bedrock <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">Red Hat OpenShift <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">Docker <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">Kubernetes <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">Node.js <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">React <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">PostgreSQL <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">Supabase <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">Deep Q-Learning <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">Jenkins CI/CD <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">OpenRouter <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">TypeScript <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">React Native <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">n8n Agents <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">Unity / C# <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">Prompt Engineering <span class="marquee-dot"></span></span>
+    <span class="marquee-item" aria-hidden="true">Agile / Scrum <span class="marquee-dot"></span></span>
   </div>
 </div>
 
-<main>
+<main id="main">
 
 <!-- ABOUT -->
 <section id="about" class="section-wrap">
@@ -972,6 +1012,7 @@ main { position: relative; z-index: 1; }
 
 <!-- SKILLS -->
 <section id="skills" class="section-wrap">
+  <h2 class="visually-hidden">Skills</h2>
   <div class="section-eyebrow fade-up">skills / stuff I actually use</div>
   <div class="inner">
     <div class="skill-row fade-up">
@@ -1025,7 +1066,7 @@ main { position: relative; z-index: 1; }
         <div class="exp-loc">Kamloops, BC</div>
       </div>
       <div class="exp-right">
-        <div class="exp-role-title">Software Developer Co-Op</div>
+        <h3 class="exp-role-title">Software Developer Co-Op</h3>
         <ul class="exp-points">
           <li>Built features for an internal <strong>field operations portal</strong>, working across a React and TypeScript front end and an Express, Prisma, and PostgreSQL back end, including admin tooling and authentication.</li>
           <li>Built a web dashboard for monitoring and managing a <strong>fleet of AI agents</strong> across several organizations, with health status, role-based access, and editable agent identities.</li>
@@ -1046,7 +1087,7 @@ main { position: relative; z-index: 1; }
         <div class="exp-loc">Kamloops, BC</div>
       </div>
       <div class="exp-right">
-        <div class="exp-role-title">Business Technology Co-Op</div>
+        <h3 class="exp-role-title">Business Technology Co-Op</h3>
         <ul class="exp-points">
           <li>Led the initiative to integrate AI-assisted code reviews using <strong>AWS Bedrock</strong>, researching the necessary components and building the plan to bring it into the pull request workflow.</li>
           <li>Maintained a codebase actively used by <strong>300+ employees</strong>, ensuring that security best practices were upheld throughout.</li>
@@ -1062,12 +1103,12 @@ main { position: relative; z-index: 1; }
 
     <div class="exp-item fade-up">
       <div class="exp-left">
-        <div class="exp-date-label">2022 &ndash; 2024</div>
+        <div class="exp-date-label">2022 to 2024</div>
         <div class="exp-company-name">TRUSU CS Club</div>
         <div class="exp-loc">Thompson Rivers University</div>
       </div>
       <div class="exp-right">
-        <div class="exp-role-title">President</div>
+        <h3 class="exp-role-title">President</h3>
         <ul class="exp-points">
           <li>Organized and ran events with attendance of over <strong>50 people</strong>, managing budgets of up to $3,350.</li>
           <li>Communicated goals and plans to a team of 30 while accommodating schedules and providing support wherever it was needed.</li>
@@ -1084,7 +1125,7 @@ main { position: relative; z-index: 1; }
     <div class="bento-card b-1">
       <div class="bento-num">001</div>
       <div class="bento-badge">Featured</div>
-      <div class="bento-title">OpenClaw Daily Digest Bot</div>
+      <h3 class="bento-title">OpenClaw Daily Digest Bot</h3>
       <p class="bento-desc">A self-hosted AI agent running in Docker that delivers a personalized daily briefing through Discord and email every morning without any manual input. It pulls top Reddit posts, Steam deals over 50% off, and VCT esports results, then packages everything into a custom HTML email with full dark mode support. It also responds to an on-demand coaching command that fetches the last 5 competitive matches and generates a structured breakdown covering aim, positioning, economy, and utility in about 45 seconds. Switching from GPT-5.1 to GPT-4o-mini after identifying a cost inefficiency reduced weekly API spend by over 90%.</p>
       <div class="bento-stack">
         <span>Docker</span><span>OpenRouter</span><span>Discord Bot API</span><span>Henrik Dev API</span><span>PowerShell</span>
@@ -1092,44 +1133,44 @@ main { position: relative; z-index: 1; }
     </div>
     <div class="bento-card b-2">
       <div class="bento-num">002</div>
-      <div class="bento-title">Deep Q-Learning AI</div>
+      <h3 class="bento-title">Deep Q-Learning AI</h3>
       <p class="bento-desc">An AI agent trained using a Deep Q-Network reinforcement learning algorithm. The agent learns from previous generations and improves its decision-making over time as it accumulates more experience through training.</p>
       <div class="bento-stack"><span>Python</span><span>Deep Q-Learning</span></div>
     </div>
-    <div class="bento-card b-3" style="cursor:pointer;" onclick="openMelodyModal()">
+    <div class="bento-card b-3">
       <div class="bento-num">003</div>
-      <div class="bento-title">Procedural Music Generator</div>
+      <h3 class="bento-title">Procedural Music Generator</h3>
       <p class="bento-desc">A web app that composes short pieces and shows them as real sheet music. I rebuilt it from an old Python genetic algorithm into a rule-based composer that writes in phrases, develops motifs, and follows chord progressions, then engraves the result on a grand staff and plays it back with a built-in synth. Pick a scene or a key and tempo, choose from more than a dozen instrument voices, and export to MIDI.</p>
       <div class="bento-stack"><span>JavaScript</span><span>Web Audio API</span><span>SVG</span><span>MIDI</span></div>
-      <button class="bento-demo-btn" onclick="event.stopPropagation(); openMelodyModal()">&#9654; Try it live</button>
+      <button type="button" class="bento-demo-btn" onclick="openMelodyModal()">&#9654; Try it live</button>
     </div>
     <div class="bento-card b-4">
       <div class="bento-num">004</div>
-      <div class="bento-title">n8n Agent Automation</div>
+      <h3 class="bento-title">n8n Agent Automation</h3>
       <p class="bento-desc">An exploration of multi-step automated workflows using n8n, testing integrations for LLM routing, memory management, file handling, and notifications. The focus was on understanding how agent role specialization and state persistence behave in practice as pipelines become more complex.</p>
       <div class="bento-stack"><span>n8n</span><span>LLMs</span></div>
     </div>
     <div class="bento-card b-5">
       <div class="bento-num">005</div>
-      <div class="bento-title">Android App</div>
+      <h3 class="bento-title">Android App</h3>
       <p class="bento-desc">A fully functional Android application built with Java that incorporates standard Android development patterns including Recycler Views, Services, Intents, and Local Storage, with a focus on building interfaces that are both functional and visually well-designed.</p>
       <div class="bento-stack"><span>Java</span><span>Android SDK</span></div>
     </div>
     <div class="bento-card b-6">
       <div class="bento-num">006</div>
-      <div class="bento-title">FPS Game in Unity</div>
+      <h3 class="bento-title">FPS Game in Unity</h3>
       <p class="bento-desc">A first-person shooter developed collaboratively with a team of six using Agile methodology inside Unity with C#. Player movement was implemented with attention to actual physics and the relevant calculations rather than relying on default engine behaviour.</p>
       <div class="bento-stack"><span>C#</span><span>Unity</span><span>Agile</span></div>
     </div>
     <div class="bento-card b-7">
       <div class="bento-num">007</div>
-      <div class="bento-title">Full-Stack Web Apps</div>
+      <h3 class="bento-title">Full-Stack Web Apps</h3>
       <p class="bento-desc">Several websites built end-to-end using HTML, CSS, JavaScript, and jQuery on the front end with SQL and PHP handling database management and user input on the back end.</p>
       <div class="bento-stack"><span>JS</span><span>SQL</span><span>PHP</span></div>
     </div>
     <div class="bento-card b-8">
       <div class="bento-num">008</div>
-      <div class="bento-title">Homelab</div>
+      <h3 class="bento-title">Homelab</h3>
       <p class="bento-desc">A Proxmox server I run at home for self-hosting. It runs a Jellyfin media server with GPU passthrough, a containerized media pipeline isolated behind a VPN, and remote access through Cloudflare Tunnels and Tailscale. It goes down more than it should, and I learn something every time it does.</p>
       <div class="bento-stack"><span>Proxmox</span><span>Docker</span><span>Jellyfin</span><span>Cloudflare Tunnels</span><span>Tailscale</span></div>
     </div>
@@ -1141,7 +1182,7 @@ main { position: relative; z-index: 1; }
   <div class="contact-grid">
     <div class="fade-up">
       <div class="section-eyebrow">contact</div>
-      <div class="contact-big">LET'S<br><span class="red">TALK</span></div>
+      <h2 class="contact-big">LET'S<br><span class="red">TALK</span></h2>
     </div>
     <div class="fade-up">
       <p class="contact-sub">Open to new grad roles, co-ops, or just interesting conversations about projects. I check my email pretty regularly.</p>
@@ -1151,12 +1192,12 @@ main { position: relative; z-index: 1; }
           <span class="cl-val">Eserioa22@mytru.ca</span>
           <span class="cl-arrow">&#8594;</span>
         </a>
-        <a href="https://github.com/CAEserio" class="cl-row" target="_blank">
+        <a href="https://github.com/CAEserio" class="cl-row" target="_blank" rel="noopener noreferrer">
           <span class="cl-label">GITHUB</span>
           <span class="cl-val">github.com/CAEserio</span>
           <span class="cl-arrow">&#8594;</span>
         </a>
-        <a href="https://linkedin.com/in/caeserio" class="cl-row" target="_blank">
+        <a href="https://linkedin.com/in/caeserio" class="cl-row" target="_blank" rel="noopener noreferrer">
           <span class="cl-label">LINKEDIN</span>
           <span class="cl-val">linkedin.com/in/caeserio</span>
           <span class="cl-arrow">&#8594;</span>
@@ -1171,22 +1212,23 @@ main { position: relative; z-index: 1; }
   </div>
   <div class="contact-foot">
     <span class="foot-copy">&copy; 2026 <span>Angelo Eserio</span></span>
-    <span class="foot-copy" id="easter-egg" title="click me" style="cursor:pointer;">yes the homelab goes down more than it should</span>
+    <button type="button" class="foot-copy" id="easter-egg" title="click me" aria-live="polite">yes the homelab goes down more than it should</button>
   </div>
 </section>
+
+</main>
 
 <!-- ── MELODY GENERATOR MODAL ── -->
 <div id="melody-modal" role="dialog" aria-modal="true" aria-label="Procedural Music Generator" onclick="if(event.target===this)closeMelodyModal()">
   <div class="melody-modal-inner">
     <div class="melody-modal-close">
       <div class="melody-modal-title">Live <span>demo</span></div>
-      <button class="melody-modal-x" onclick="closeMelodyModal()">[ close ]</button>
+      <button type="button" class="melody-modal-x" onclick="closeMelodyModal()">[ close ]</button>
     </div>
     <iframe id="melody-frame" class="melody-frame" title="Procedural Music Generator" allow="autoplay"></iframe>
   </div>
 </div>
 
-</main>
 
 <!-- THREE.JS -->
 <script>
@@ -1296,16 +1338,28 @@ if (egg) {
 // ── MELODY MODAL ──
 const melodyModal = document.getElementById('melody-modal');
 const melodyFrame = document.getElementById('melody-frame');
+let melodyOpener = null;
 function openMelodyModal() {
+  melodyOpener = document.activeElement;
   if (melodyFrame.src.indexOf('melody/') === -1) melodyFrame.src = 'melody/?theme=dark';
   melodyModal.classList.add('open');
   document.body.style.overflow = 'hidden';
+  melodyModal.querySelector('.melody-modal-x').focus();
 }
 function closeMelodyModal() {
   melodyModal.classList.remove('open');
   document.body.style.overflow = '';
   melodyFrame.src = 'about:blank'; // unloads the page so audio stops
+  if (melodyOpener && melodyOpener.focus) melodyOpener.focus();
 }
+// the demo is same-origin, so listen for Escape inside it too
+melodyFrame.addEventListener('load', () => {
+  try {
+    melodyFrame.contentWindow.document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMelodyModal();
+    });
+  } catch (err) { /* not same-origin; the close button still works */ }
+});
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && melodyModal.classList.contains('open')) closeMelodyModal(); });
 
 </script>
